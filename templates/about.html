@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}DataJud API Client - Sobre{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-info-circle me-2"></i>Sobre o Projeto</h2>
+        <p class="text-muted">DataJud API Client - Sistema de pesquisa judicial</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Informações do Projeto -->
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-gavel me-2"></i>DataJud API Client
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">
+                    Interface web moderna para pesquisa nos Tribunais Regionais Federais (TRFs) 
+                    do Brasil através da API Pública do DataJud (Conselho Nacional de Justiça).
+                </p>
+                
+                <h6>Objetivo</h6>
+                <p>
+                    Este projeto implementa um sistema completo de pesquisa judicial, oferecendo 
+                    funcionalidades avançadas para consulta de metadados processuais nos TRFs, 
+                    com interface web intuitiva e recursos de análise estatística.
+                </p>
+                
+                <h6>Funcionalidades</h6>
+                <ul>
+                    <li><strong>Pesquisa Avançada:</strong> 8 tipos de pesquisa implementados</li>
+                    <li><strong>Sistema de Filtros:</strong> 6 tipos de filtros disponíveis</li>
+                    <li><strong>Pesquisa Multi-TRF:</strong> Consulta simultânea em todos os TRFs</li>
+                    <li><strong>Paginação:</strong> Sistema robusto de paginação</li>
+                    <li><strong>Estatísticas:</strong> Métricas detalhadas de pesquisa</li>
+                    <li><strong>Interface Web:</strong> Frontend moderno e responsivo</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Informações Técnicas -->
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-cogs me-2"></i>Informações Técnicas
+                </h5>
+            </div>
+            <div class="card-body">
+                <h6>Versão</h6>
+                <p>Fase 2 - Sistema de Pesquisa</p>
+                
+                <h6>Backend</h6>
+                <p>Python + Flask</p>
+                
+                <h6>Frontend</h6>
+                <p>HTML5 + Bootstrap 5 + JavaScript</p>
+                
+                <h6>API</h6>
+                <p>DataJud API Pública (CNJ)</p>
+                
+                <h6>Testes</h6>
+                <p>47 testes implementados</p>
+                
+                <h6>Status</h6>
+                <p class="text-success">
+                    <i class="fas fa-check-circle me-1"></i>Funcional
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Arquitetura -->
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-sitemap me-2"></i>Arquitetura do Sistema
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-layer-group fa-3x text-primary mb-3"></i>
+                            <h6>Frontend Web</h6>
+                            <p class="text-muted small">
+                                Interface moderna com Bootstrap 5, JavaScript e templates Flask
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-server fa-3x text-success mb-3"></i>
+                            <h6>Backend Flask</h6>
+                            <p class="text-muted small">
+                                API REST com endpoints para pesquisa e estatísticas
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-search fa-3x text-info mb-3"></i>
+                            <h6>Motor de Pesquisa</h6>
+                            <p class="text-muted small">
+                                Sistema robusto de consultas nos TRFs
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-external-link-alt fa-3x text-warning mb-3"></i>
+                            <h6>DataJud API</h6>
+                            <p class="text-muted small">
+                                Integração com API pública do CNJ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Fases do Projeto -->
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-road me-2"></i>Fases do Projeto
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="border rounded p-3 h-100">
+                            <h6 class="text-success">
+                                <i class="fas fa-check-circle me-2"></i>Fase 1 - Conectividade
+                            </h6>
+                            <ul class="small">
+                                <li>Configuração de autenticação</li>
+                                <li>Cliente HTTP robusto</li>
+                                <li>Testes de conectividade</li>
+                                <li>Tratamento de erros</li>
+                                <li>15 testes implementados</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="border rounded p-3 h-100">
+                            <h6 class="text-success">
+                                <i class="fas fa-check-circle me-2"></i>Fase 2 - Pesquisa
+                            </h6>
+                            <ul class="small">
+                                <li>Motor de pesquisa avançado</li>
+                                <li>Sistema de filtros robusto</li>
+                                <li>Pesquisa multi-TRF</li>
+                                <li>Interface web moderna</li>
+                                <li>32 testes implementados</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="border rounded p-3 h-100">
+                            <h6 class="text-muted">
+                                <i class="fas fa-clock me-2"></i>Fase 3 - Análise
+                            </h6>
+                            <ul class="small text-muted">
+                                <li>Relatórios e exportação</li>
+                                <li>Dashboards interativos</li>
+                                <li>Análise estatística</li>
+                                <li>Métricas avançadas</li>
+                                <li>Em desenvolvimento</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Links e Recursos -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-link me-2"></i>Links e Recursos
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Recursos Oficiais</h6>
+                        <ul class="list-unstyled">
+                            <li>
+                                <a href="https://www.cnj.jus.br" target="_blank" class="text-decoration-none">
+                                    <i class="fas fa-external-link-alt me-2"></i>Conselho Nacional de Justiça
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.cnj.jus.br/sistemas/datajud/" target="_blank" class="text-decoration-none">
+                                    <i class="fas fa-external-link-alt me-2"></i>DataJud - CNJ
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://datajud-wiki.cnj.jus.br" target="_blank" class="text-decoration-none">
+                                    <i class="fas fa-external-link-alt me-2"></i>DataJud Wiki
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Funcionalidades</h6>
+                        <ul class="list-unstyled">
+                            <li>
+                                <a href="{{ url_for('search_page') }}" class="text-decoration-none">
+                                    <i class="fas fa-search me-2"></i>Sistema de Pesquisa
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('statistics_page') }}" class="text-decoration-none">
+                                    <i class="fas fa-chart-bar me-2"></i>Estatísticas
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('dashboard') }}" class="text-decoration-none">
+                                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+

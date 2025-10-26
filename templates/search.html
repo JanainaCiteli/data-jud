@@ -1,0 +1,508 @@
+{% extends "base.html" %}
+
+{% block title %}DataJud API Client - Pesquisa{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-search me-2"></i>Pesquisa nos TRFs</h2>
+        <p class="text-muted">Sistema avançado de pesquisa nos Tribunais Regionais Federais</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Formulário de Pesquisa -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-filter me-2"></i>Filtros de Pesquisa
+                </h5>
+            </div>
+            <div class="card-body">
+                <form id="search-form">
+                    <!-- Tipo de Pesquisa -->
+                    <div class="mb-3">
+                        <label for="search-type" class="form-label">Tipo de Pesquisa</label>
+                        <select class="form-select" id="search-type" name="type">
+                            <option value="keywords">Por Palavras-chave</option>
+                            <option value="date_range">Por Período</option>
+                            <option value="judge">Por Magistrado</option>
+                            <option value="process_type">Por Tipo de Processo</option>
+                            <option value="process_number">Por Número do Processo</option>
+                            <option value="advanced">Pesquisa Avançada</option>
+                        </select>
+                    </div>
+
+                    <!-- TRF -->
+                    <div class="mb-3">
+                        <label for="trf-select" class="form-label">TRF</label>
+                        <select class="form-select" id="trf-select" name="trf">
+                            <option value="">Todos os TRFs</option>
+                        </select>
+                    </div>
+
+                    <!-- Query Principal -->
+                    <div class="mb-3" id="query-group">
+                        <label for="query-input" class="form-label">Consulta</label>
+                        <input type="text" class="form-control" id="query-input" name="query" 
+                               placeholder="Digite sua consulta...">
+                    </div>
+
+                    <!-- Filtros de Data (oculto por padrão) -->
+                    <div class="mb-3" id="date-group" style="display: none;">
+                        <label for="start-date" class="form-label">Data Início</label>
+                        <input type="date" class="form-control" id="start-date" name="start_date">
+                        
+                        <label for="end-date" class="form-label mt-2">Data Fim</label>
+                        <input type="date" class="form-control" id="end-date" name="end_date">
+                    </div>
+
+                    <!-- Filtros Avançados (oculto por padrão) -->
+                    <div id="advanced-group" style="display: none;">
+                        <div class="mb-3">
+                            <label for="process-type" class="form-label">Tipo de Processo</label>
+                            <input type="text" class="form-control" id="process-type" name="process_type" 
+                                   placeholder="Ex: Ação Civil">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="judge-name" class="form-label">Magistrado</label>
+                            <input type="text" class="form-control" id="judge-name" name="judge" 
+                                   placeholder="Nome do magistrado">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="keywords" class="form-label">Palavras-chave</label>
+                            <input type="text" class="form-control" id="keywords" name="keywords" 
+                                   placeholder="Palavras separadas por vírgula">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Status</label>
+                            <input type="text" class="form-control" id="status" name="status" 
+                                   placeholder="Ex: Ativo">
+                        </div>
+                    </div>
+
+                    <!-- Paginação -->
+                    <div class="mb-3">
+                        <label for="page-size" class="form-label">Resultados por Página</label>
+                        <select class="form-select" id="page-size" name="size">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search me-2"></i>Pesquisar
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" onclick="clearForm()">
+                            <i class="fas fa-eraser me-2"></i>Limpar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resultados -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-list me-2"></i>Resultados da Pesquisa
+                </h5>
+            </div>
+            <div class="card-body">
+                <div id="search-results">
+                    <div class="text-center text-muted py-5">
+                        <i class="fas fa-search fa-3x mb-3"></i>
+                        <p>Digite uma consulta para iniciar a pesquisa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Carrega lista de TRFs
+    loadTRFs();
+    
+    // Configura eventos do formulário
+    setupFormEvents();
+});
+
+function loadTRFs() {
+    fetch('/api/trfs')
+        .then(response => response.json())
+        .then(data => {
+            const trfSelect = document.getElementById('trf-select');
+            
+            if (data.trfs) {
+                data.trfs.forEach(trf => {
+                    const option = document.createElement('option');
+                    option.value = trf.id;
+                    option.textContent = trf.name;
+                    trfSelect.appendChild(option);
+                });
+            }
+        })
+        .catch(error => {
+            console.error('Erro ao carregar TRFs:', error);
+        });
+}
+
+function setupFormEvents() {
+    const searchType = document.getElementById('search-type');
+    const queryGroup = document.getElementById('query-group');
+    const dateGroup = document.getElementById('date-group');
+    const advancedGroup = document.getElementById('advanced-group');
+    const queryInput = document.getElementById('query-input');
+    
+    searchType.addEventListener('change', function() {
+        const type = this.value;
+        
+        // Mostra/oculta grupos baseado no tipo
+        queryGroup.style.display = 'block';
+        dateGroup.style.display = type === 'date_range' ? 'block' : 'none';
+        advancedGroup.style.display = type === 'advanced' ? 'block' : 'none';
+        
+        // Atualiza placeholder
+        switch(type) {
+            case 'keywords':
+                queryInput.placeholder = 'Digite palavras-chave...';
+                break;
+            case 'judge':
+                queryInput.placeholder = 'Nome do magistrado...';
+                break;
+            case 'process_type':
+                queryInput.placeholder = 'Tipo de processo...';
+                break;
+            case 'process_number':
+                queryInput.placeholder = 'Número do processo...';
+                break;
+            default:
+                queryInput.placeholder = 'Digite sua consulta...';
+        }
+    });
+    
+    // Submissão do formulário
+    document.getElementById('search-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        performSearch();
+    });
+}
+
+function performSearch() {
+    const form = document.getElementById('search-form');
+    const formData = new FormData(form);
+    const searchData = Object.fromEntries(formData.entries());
+    
+    // Adiciona página atual
+    searchData.page = 1;
+    
+    // Determina se deve extrair participantes
+    const shouldExtractParticipants = shouldExtractParticipantsForQuery(searchData);
+    searchData.extract_participants = shouldExtractParticipants;
+    
+    // Escolhe o endpoint baseado na necessidade de extrair participantes
+    const endpoint = shouldExtractParticipants ? '/api/search-participants' : '/api/search';
+    
+    // Mostra loading
+    showLoading();
+    
+    fetch(endpoint, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(searchData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            showError(data.error);
+        } else {
+            showResults(data, shouldExtractParticipants);
+        }
+    })
+    .catch(error => {
+        showError('Erro na pesquisa: ' + error.message);
+    });
+}
+
+function shouldExtractParticipantsForQuery(searchData) {
+    const query = (searchData.query || '').toLowerCase();
+    const searchType = searchData.type || 'keywords';
+    
+    // Extrai participantes quando:
+    // 1. Pesquisa por palavras-chave contendo "precatório"
+    // 2. Pesquisa por tipo de processo contendo "precatório"
+    // 3. Pesquisa avançada com palavras-chave relacionadas a precatório
+    
+    const precatorioKeywords = ['precatório', 'precatorio', 'exequente', 'credor', 'execução'];
+    
+    if (searchType === 'keywords' || searchType === 'process_type') {
+        return precatorioKeywords.some(keyword => query.includes(keyword));
+    }
+    
+    if (searchType === 'advanced' && searchData.keywords) {
+        const keywords = searchData.keywords.toLowerCase();
+        return precatorioKeywords.some(keyword => keywords.includes(keyword));
+    }
+    
+    return false;
+}
+
+function showLoading() {
+    const resultsDiv = document.getElementById('search-results');
+    resultsDiv.innerHTML = `
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Pesquisando...</span>
+            </div>
+            <p class="mt-3 text-muted">Pesquisando...</p>
+        </div>
+    `;
+}
+
+function showError(message) {
+    const resultsDiv = document.getElementById('search-results');
+    resultsDiv.innerHTML = `
+        <div class="alert alert-danger">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            ${message}
+        </div>
+    `;
+}
+
+function showResults(data, hasParticipants = false) {
+    const resultsDiv = document.getElementById('search-results');
+    
+    // Debug: mostra os dados recebidos
+    console.log('Dados recebidos:', data);
+    console.log('Processos encontrados:', data.processes);
+    console.log('Hits encontrados:', data.hits);
+    console.log('Total:', data.total);
+    console.log('Participantes extraídos:', hasParticipants);
+    
+    // Verifica se há processos (campo correto do backend)
+    const processes = data.processes || data.hits || [];
+    const total = data.total || 0;
+    
+    console.log('Processos para exibir:', processes.length);
+    
+    if (!processes || processes.length === 0) {
+        resultsDiv.innerHTML = `
+            <div class="text-center text-muted py-5">
+                <i class="fas fa-search fa-3x mb-3"></i>
+                <p>Nenhum resultado encontrado</p>
+                <small class="text-muted">Total de registros: ${total}</small>
+            </div>
+        `;
+        return;
+    }
+    
+    let html = `
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6>${total} resultado(s) encontrado(s)</h6>
+            <small class="text-muted">Página ${data.current_page || 1} de ${data.total_pages || 1}</small>
+        </div>
+    `;
+    
+    // Exibe resumo de participantes se disponível
+    if (hasParticipants && data.participants_summary) {
+        html += generateParticipantsSummary(data.participants_summary);
+    }
+    
+    processes.forEach((process, index) => {
+        html += `
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6 class="card-title">
+                                <i class="fas fa-file-alt me-2"></i>
+                                ${process.numero_processo || 'N/A'}
+                            </h6>
+                            <p class="card-text">
+                                <strong>Assunto:</strong> ${process.assunto || 'N/A'}<br>
+                                <strong>Classe:</strong> ${process.classe_judicial || 'N/A'}<br>
+                                ${process.data_distribuicao && process.data_distribuicao !== 'N/A' ? 
+                                    `<strong>Data Distribuição:</strong> ${process.data_distribuicao}<br>` : 
+                                    process.ano_processo && process.ano_processo !== 'N/A' ? 
+                                        `<strong>Ano do Processo:</strong> ${process.ano_processo}<br>` : ''}
+                                ${process.data_autuacao && process.data_autuacao !== 'N/A' ? 
+                                    `<strong>Data Autuação:</strong> ${process.data_autuacao}<br>` : ''}
+                                <strong>Valor da Causa:</strong> ${process.valor_causa || 'N/A'}<br>
+                                <strong>Status:</strong> ${process.status || 'N/A'}
+                                ${process.magistrado && process.magistrado !== 'N/A' ? 
+                                    `<br><strong>Magistrado:</strong> <span class="magistrate-info">${process.magistrado}</span>` : ''}
+                                ${process.mais_informacoes && process.mais_informacoes !== 'N/A' ? 
+                                    `<br><strong>Mais Informações:</strong> <span class="more-info">${process.mais_informacoes}</span>` : ''}
+                                ${process.partes_processo && process.partes_processo !== 'N/A' ? 
+                                    `<br><strong>Partes:</strong> <span class="parties-info">${process.partes_processo}</span>` : ''}
+                                ${process.informacoes_extras && process.informacoes_extras !== 'N/A' ? 
+                                    `<br><strong>Informações extra:</strong> <span class="extra-info">${process.informacoes_extras}</span>` : ''}
+                            </p>
+                            ${hasParticipants && process.participants && process.participants.length > 0 ? 
+                                generateProcessParticipants(process.participants) : ''}
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="badge bg-primary mb-2">
+                                Score: ${process.score ? process.score.toFixed(2) : 'N/A'}
+                            </div>
+                            ${(hasParticipants && process.participants_count && process.participants_count > 0) ? 
+                                `<div class="badge bg-info mb-2">
+                                    <i class="fas fa-users me-1"></i>
+                                    ${process.participants_count} participante(s)
+                                </div>` : ''}
+                            <div class="badge bg-secondary">
+                                TRF: ${process.trf || 'N/A'}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    // Paginação
+    if (data.total_pages > 1) {
+        html += generatePagination(data.current_page, data.total_pages);
+    }
+    
+    resultsDiv.innerHTML = html;
+}
+
+function generatePagination(currentPage, totalPages) {
+    let html = '<nav><ul class="pagination justify-content-center">';
+    
+    // Botão anterior
+    if (currentPage > 1) {
+        html += `<li class="page-item"><a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Anterior</a></li>`;
+    }
+    
+    // Páginas
+    for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) {
+        const active = i === currentPage ? 'active' : '';
+        html += `<li class="page-item ${active}"><a class="page-link" href="#" onclick="changePage(${i})">${i}</a></li>`;
+    }
+    
+    // Botão próximo
+    if (currentPage < totalPages) {
+        html += `<li class="page-item"><a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Próximo</a></li>`;
+    }
+    
+    html += '</ul></nav>';
+    return html;
+}
+
+function changePage(page) {
+    // Implementar mudança de página
+    console.log('Mudando para página:', page);
+}
+
+function generateParticipantsSummary(summary) {
+    if (!summary || summary.total === 0) {
+        return '';
+    }
+    
+    let html = `
+        <div class="alert alert-info mb-4 participants-summary">
+            <h6><i class="fas fa-users me-2"></i>Resumo de Participantes</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <strong>Total de Participantes:</strong> ${summary.total}
+                </div>
+                <div class="col-md-6">
+                    <strong>Nomes Únicos:</strong> ${summary.unique_names ? summary.unique_names.length : 0}
+                </div>
+            </div>
+    `;
+    
+    if (summary.by_type && Object.keys(summary.by_type).length > 0) {
+        html += '<div class="mt-2"><strong>Por Tipo:</strong> ';
+        const types = Object.entries(summary.by_type).map(([type, count]) => 
+            `<span class="badge bg-secondary me-1">${type}: ${count}</span>`
+        ).join(' ');
+        html += types + '</div>';
+    }
+    
+    html += '</div>';
+    return html;
+}
+
+function generateProcessParticipants(participants) {
+    if (!participants || participants.length === 0) {
+        return '';
+    }
+    
+    let html = `
+        <div class="mt-3">
+            <h6 class="text-primary">
+                <i class="fas fa-user-friends me-2"></i>Participantes do Processo
+            </h6>
+            <div class="row">
+    `;
+    
+    participants.forEach(participant => {
+        const dados = participant.dados || {};
+        const nome = dados.nome || 'N/A';
+        const cpf = dados.cpf || dados.cpf_cnpj || 'N/A';
+        const tipoPessoa = dados.tipo_pessoa || 'N/A';
+        const tipo = participant.tipo || 'PARTICIPANTE';
+        
+        const badgeClass = tipo === 'EXEQUENTE' ? 'exequente-badge' : 
+                          tipo === 'CREDOR' ? 'credor-badge' : 'bg-secondary';
+        
+        html += `
+            <div class="col-md-6 mb-2">
+                <div class="card participant-card">
+                    <div class="card-body py-2">
+                        <h6 class="card-title mb-1 participant-name">
+                            <span class="badge ${badgeClass} me-2 participant-badge">${tipo}</span>
+                            ${nome}
+                        </h6>
+                        <div class="participant-details">
+                            <strong>CPF/CNPJ:</strong> ${cpf}<br>
+                            <strong>Tipo:</strong> ${tipoPessoa}
+                            ${participant.movimento ? `<br><strong>Movimento:</strong> ${participant.movimento}` : ''}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    html += `
+            </div>
+        </div>
+    `;
+    
+    return html;
+}
+
+function clearForm() {
+    document.getElementById('search-form').reset();
+    document.getElementById('search-results').innerHTML = `
+        <div class="text-center text-muted py-5">
+            <i class="fas fa-search fa-3x mb-3"></i>
+            <p>Digite uma consulta para iniciar a pesquisa</p>
+        </div>
+    `;
+}
+</script>
+{% endblock %}
+
+
+

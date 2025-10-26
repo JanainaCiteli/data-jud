@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+
+{% block title %}DataJud API Client - Estatísticas{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-chart-bar me-2"></i>Estatísticas do Sistema</h2>
+        <p class="text-muted">Análise detalhada dos dados e performance</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Estatísticas Gerais -->
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-database fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Total de Processos</h5>
+                <h3 class="text-primary" id="total-processes">-</h3>
+                <p class="text-muted">Em todos os TRFs</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-clock fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Tempo de Pesquisa</h5>
+                <h3 class="text-success" id="search-time">-</h3>
+                <p class="text-muted">Média de resposta</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-building fa-3x text-info mb-3"></i>
+                <h5 class="card-title">TRFs Ativos</h5>
+                <h3 class="text-info" id="active-trfs">-</h3>
+                <p class="text-muted">Tribunais conectados</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Distribuição por TRF -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-chart-pie me-2"></i>Distribuição por TRF
+                </h5>
+            </div>
+            <div class="card-body">
+                <div id="trf-chart">
+                    <div class="text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Carregando...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Carregando dados...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Performance -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-tachometer-alt me-2"></i>Performance do Sistema
+                </h5>
+            </div>
+            <div class="card-body">
+                <div id="performance-metrics">
+                    <div class="text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Carregando...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Carregando métricas...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Detalhes por TRF -->
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-list me-2"></i>Detalhes por TRF
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped" id="trf-details">
+                        <thead>
+                            <tr>
+                                <th>TRF</th>
+                                <th>Processos</th>
+                                <th>Percentual</th>
+                                <th>Status</th>
+                                <th>Endpoint</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    <div class="spinner-border spinner-border-sm me-2" role="status">
+                                        <span class="visually-hidden">Carregando...</span>
+                                    </div>
+                                    Carregando detalhes...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Ações -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-cogs me-2"></i>Ações
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-primary w-100" onclick="refreshStatistics()">
+                            <i class="fas fa-sync-alt me-2"></i>Atualizar
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-success w-100" onclick="exportStatistics()">
+                            <i class="fas fa-download me-2"></i>Exportar
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-info w-100" onclick="testAllTRFs()">
+                            <i class="fas fa-network-wired me-2"></i>Testar TRFs
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('search_page') }}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-search me-2"></i>Nova Pesquisa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadStatistics();
+    
+    // Atualiza estatísticas a cada 60 segundos
+    setInterval(loadStatistics, 60000);
+});
+
+function loadStatistics() {
+    // Carrega estatísticas gerais
+    fetch('/api/statistics')
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                showError('Erro ao carregar estatísticas: ' + data.error);
+                return;
+            }
+            
+            // Atualiza estatísticas gerais
+            document.getElementById('total-processes').textContent = 
+                data.total_processes ? data.total_processes.toLocaleString() : '-';
+            
+            document.getElementById('search-time').textContent = 
+                data.search_time ? data.search_time + 'ms' : '-';
+            
+            // Conta TRFs ativos
+            const activeTRFs = data.trf_breakdown ? Object.keys(data.trf_breakdown).length : 0;
+            document.getElementById('active-trfs').textContent = activeTRFs;
+            
+            // Atualiza gráfico de distribuição
+            updateTRFChart(data.trf_breakdown || {});
+            
+            // Atualiza métricas de performance
+            updatePerformanceMetrics(data);
+            
+            // Atualiza tabela de detalhes
+            updateTRFDetails(data.trf_breakdown || {});
+        })
+        .catch(error => {
+            showError('Erro ao carregar estatísticas: ' + error.message);
+        });
+}
+
+function updateTRFChart(breakdown) {
+    const container = document.getElementById('trf-chart');
+    
+    if (!breakdown || Object.keys(breakdown).length === 0) {
+        container.innerHTML = '<p class="text-muted text-center">Nenhuma estatística disponível</p>';
+        return;
+    }
+    
+    let html = '';
+    const total = Object.values(breakdown).reduce((sum, count) => sum + count, 0);
+    
+    Object.entries(breakdown).forEach(([trf, count]) => {
+        const percentage = total > 0 ? (count / total * 100).toFixed(1) : 0;
+        const width = Math.max(5, percentage); // Mínimo de 5% para visualização
+        
+        html += `
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span><strong>${trf.toUpperCase()}</strong></span>
+                    <span>${count.toLocaleString()} (${percentage}%)</span>
+                </div>
+                <div class="progress" style="height: 20px;">
+                    <div class="progress-bar bg-primary" role="progressbar" 
+                         style="width: ${width}%" 
+                         title="${trf.toUpperCase()}: ${count.toLocaleString()} processos">
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+function updatePerformanceMetrics(data) {
+    const container = document.getElementById('performance-metrics');
+    
+    const metrics = [
+        {
+            label: 'Tempo de Pesquisa',
+            value: data.search_time ? data.search_time + 'ms' : 'N/A',
+            icon: 'fas fa-clock',
+            color: 'text-success'
+        },
+        {
+            label: 'TRFs Conectados',
+            value: data.trf_breakdown ? Object.keys(data.trf_breakdown).length : 0,
+            icon: 'fas fa-server',
+            color: 'text-info'
+        },
+        {
+            label: 'Total de Processos',
+            value: data.total_processes ? data.total_processes.toLocaleString() : 'N/A',
+            icon: 'fas fa-database',
+            color: 'text-primary'
+        },
+        {
+            label: 'Status',
+            value: 'Online',
+            icon: 'fas fa-check-circle',
+            color: 'text-success'
+        }
+    ];
+    
+    let html = '';
+    metrics.forEach(metric => {
+        html += `
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="${metric.icon} ${metric.color} me-2"></i>
+                    <span>${metric.label}</span>
+                </div>
+                <strong class="${metric.color}">${metric.value}</strong>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+function updateTRFDetails(breakdown) {
+    const tbody = document.querySelector('#trf-details tbody');
+    
+    if (!breakdown || Object.keys(breakdown).length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Nenhuma estatística disponível</td></tr>';
+        return;
+    }
+    
+    let html = '';
+    const total = Object.values(breakdown).reduce((sum, count) => sum + count, 0);
+    
+    Object.entries(breakdown).forEach(([trf, count]) => {
+        const percentage = total > 0 ? (count / total * 100).toFixed(1) : 0;
+        const status = count > 0 ? 'Ativo' : 'Inativo';
+        const statusClass = count > 0 ? 'text-success' : 'text-muted';
+        
+        html += `
+            <tr>
+                <td><strong>${trf.toUpperCase()}</strong></td>
+                <td>${count.toLocaleString()}</td>
+                <td>${percentage}%</td>
+                <td><span class="${statusClass}">${status}</span></td>
+                <td><small class="text-muted">api_publica_${trf}</small></td>
+            </tr>
+        `;
+    });
+    
+    tbody.innerHTML = html;
+}
+
+function refreshStatistics() {
+    const button = event.target;
+    const originalText = button.innerHTML;
+    
+    button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Atualizando...';
+    button.disabled = true;
+    
+    loadStatistics();
+    
+    setTimeout(() => {
+        button.innerHTML = originalText;
+        button.disabled = false;
+    }, 2000);
+}
+
+function exportStatistics() {
+    // Implementar exportação de estatísticas
+    showSuccess('Funcionalidade de exportação será implementada na próxima versão');
+}
+
+function testAllTRFs() {
+    const button = event.target;
+    const originalText = button.innerHTML;
+    
+    button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Testando...';
+    button.disabled = true;
+    
+    fetch('/api/trfs')
+        .then(response => response.json())
+        .then(data => {
+            if (data.trfs) {
+                showSuccess(`${data.trfs.length} TRFs disponíveis para teste`);
+            } else {
+                showError('Erro ao obter lista de TRFs: ' + (data.error || 'Erro desconhecido'));
+            }
+        })
+        .catch(error => {
+            showError('Erro no teste de TRFs: ' + error.message);
+        })
+        .finally(() => {
+            button.innerHTML = originalText;
+            button.disabled = false;
+        });
+}
+
+function showSuccess(message) {
+    const alert = document.createElement('div');
+    alert.className = 'alert alert-success alert-dismissible fade show';
+    alert.innerHTML = `
+        <i class="fas fa-check-circle me-2"></i>${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.querySelector('.container-fluid').insertBefore(alert, document.querySelector('.row'));
+    
+    setTimeout(() => {
+        alert.remove();
+    }, 5000);
+}
+
+function showError(message) {
+    const alert = document.createElement('div');
+    alert.className = 'alert alert-danger alert-dismissible fade show';
+    alert.innerHTML = `
+        <i class="fas fa-exclamation-triangle me-2"></i>${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.querySelector('.container-fluid').insertBefore(alert, document.querySelector('.row'));
+    
+    setTimeout(() => {
+        alert.remove();
+    }, 5000);
+}
+</script>
+{% endblock %}
+
+
+
+
+
+
+
+
+

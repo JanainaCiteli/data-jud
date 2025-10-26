@@ -1,0 +1,534 @@
+/* DataJud API Client - Custom Styles */
+
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --info-color: #0dcaf0;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+}
+
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Navigation */
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Cards */
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+    font-weight: 500;
+    border-radius: 0.375rem;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
+}
+
+/* Forms */
+.form-control, .form-select {
+    border-radius: 0.375rem;
+    border: 1px solid #ced4da;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Search Results */
+.search-result-item {
+    border-left: 4px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.search-result-item:hover {
+    border-left-color: var(--success-color);
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+/* Statistics */
+.stat-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-radius: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+}
+
+/* Progress Bars */
+.progress {
+    height: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+    border-radius: 0.25rem;
+    transition: width 0.6s ease;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: rgba(25, 135, 84, 0.1);
+    color: var(--success-color);
+    border-left: 4px solid var(--success-color);
+}
+
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: var(--danger-color);
+    border-left: 4px solid var(--danger-color);
+}
+
+.alert-warning {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: #856404;
+    border-left: 4px solid var(--warning-color);
+}
+
+.alert-info {
+    background-color: rgba(13, 202, 240, 0.1);
+    color: var(--info-color);
+    border-left: 4px solid var(--info-color);
+}
+
+/* Tables */
+.table {
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.table thead th {
+    background-color: var(--light-color);
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.table tbody tr:hover {
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+/* Pagination */
+.pagination .page-link {
+    border-radius: 0.375rem;
+    margin: 0 0.125rem;
+    border: 1px solid #dee2e6;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Loading States */
+.loading-spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 0.125rem solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Status Indicators */
+.status-online {
+    color: var(--success-color);
+}
+
+.status-offline {
+    color: var(--danger-color);
+}
+
+.status-warning {
+    color: var(--warning-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .btn {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding: 0.5rem;
+    }
+    
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 1.75rem;
+    }
+}
+
+/* Custom Utilities */
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.text-truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Text Visibility for Creditors and Process Parts */
+.card-text strong {
+    color: inherit !important;
+}
+
+.card-text small {
+    color: inherit !important;
+    opacity: 0.8;
+}
+
+/* Ensure text visibility in search results */
+.search-result-item .card-text {
+    color: inherit !important;
+}
+
+.search-result-item .card-text strong {
+    color: inherit !important;
+    font-weight: 600;
+}
+
+.search-result-item .card-text small {
+    color: inherit !important;
+    opacity: 0.7;
+}
+
+/* Specific styling for creditor information */
+.creditor-info {
+    color: inherit !important;
+    font-weight: 500;
+    background-color: rgba(13, 110, 253, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border-left: 3px solid #0d6efd;
+}
+
+.parties-info {
+    color: inherit !important;
+    font-weight: 500;
+    background-color: rgba(25, 135, 84, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border-left: 3px solid #198754;
+}
+
+/* Force text visibility override - Light mode */
+.creditor-info,
+.parties-info {
+    color: #212529 !important;
+}
+
+/* Additional visibility rules for all text elements */
+.card-text,
+.card-text *,
+.search-result-item .card-text,
+.search-result-item .card-text * {
+    color: inherit !important;
+}
+
+/* Specific overrides for better contrast */
+.search-result-item .card-text strong {
+    color: #0d6efd !important;
+    font-weight: 600;
+}
+
+.search-result-item .card-text small {
+    color: #6c757d !important;
+    opacity: 0.8;
+}
+
+/* Dark mode specific overrides */
+@media (prefers-color-scheme: dark) {
+    .creditor-info {
+        background-color: rgba(13, 110, 253, 0.2);
+        color: #e3f2fd !important;
+        border-left-color: #64b5f6;
+    }
+    
+    .parties-info {
+        background-color: rgba(25, 135, 84, 0.2);
+        color: #e8f5e8 !important;
+        border-left-color: #4caf50;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --light-color: #343a40;
+        --dark-color: #f8f9fa;
+    }
+    
+    body {
+        background-color: #212529;
+        color: #f8f9fa;
+    }
+    
+    .card {
+        background-color: #343a40;
+        color: #f8f9fa;
+    }
+    
+    .table {
+        color: #f8f9fa;
+    }
+    
+    .table thead th {
+        background-color: #495057;
+        color: #f8f9fa;
+    }
+    
+    /* Ensure text visibility in dark mode */
+    .card-text,
+    .card-text strong,
+    .card-text small,
+    .search-result-item .card-text,
+    .search-result-item .card-text strong,
+    .search-result-item .card-text small {
+        color: #f8f9fa !important;
+    }
+    
+    /* Specific styling for dark mode */
+    .search-result-item .card-text strong {
+        color: #64b5f6 !important;
+        font-weight: 600;
+    }
+    
+    .search-result-item .card-text small {
+        color: #adb5bd !important;
+        opacity: 0.8;
+    }
+    
+    /* Override for creditor and parties info in dark mode */
+    .creditor-info,
+    .parties-info {
+        color: #f8f9fa !important;
+    }
+}
+
+/* Universal text visibility rules */
+.creditor-info,
+.parties-info {
+    /* Force visibility in all modes */
+    color: #212529 !important;
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Dark mode universal override */
+@media (prefers-color-scheme: dark) {
+    .creditor-info,
+    .parties-info {
+        color: #f8f9fa !important;
+        text-shadow: 0 0 1px rgba(0, 0, 0, 0.8);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .creditor-info,
+    .parties-info {
+        border: 1px solid currentColor;
+        background-color: transparent !important;
+    }
+}
+
+/* Participants Styles */
+.participants-summary {
+    background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+    border-left: 4px solid var(--primary-color);
+}
+
+.participant-card {
+    border-left: 3px solid var(--info-color);
+    transition: all 0.3s ease;
+}
+
+.participant-card:hover {
+    border-left-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.participant-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.exequente-badge {
+    background-color: #28a745 !important;
+    color: white;
+}
+
+.credor-badge {
+    background-color: #17a2b8 !important;
+    color: white;
+}
+
+.participant-info {
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.participant-name {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.participant-details {
+    color: var(--secondary-color);
+    font-size: 0.8rem;
+}
+
+/* Responsive Design for Participants */
+@media (max-width: 768px) {
+    .participant-card {
+        margin-bottom: 1rem;
+    }
+    
+    .participant-info {
+        font-size: 0.8rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .btn,
+    .pagination {
+        display: none !important;
+    }
+    
+    .card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+    }
+    
+    .container-fluid {
+        padding: 0 !important;
+    }
+    
+    .creditor-info,
+    .parties-info {
+        color: #000 !important;
+        background-color: transparent !important;
+        border: 1px solid #000 !important;
+    }
+}
